@@ -1,0 +1,10 @@
+<h2>{{ book.title }}</h2>
+<p>Author: {{ book.author }}</p>
+<p>Price: ${{ book.price }}</p>
+<p>Discount: {{ book.discount_percent }}%</p>
+<p><strong>Discounted Price: ${{ discounted_price }}</strong></p>
+
+{% if user.is_staff %}
+    <a href="{% url 'book-edit' book.pk %}">Edit</a>
+    <a href="{% url 'book-delete' book.pk %}">Delete</a>
+{% endif %}
